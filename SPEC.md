@@ -473,7 +473,7 @@ BeaconManifest {
 | Компонент | Выбор |
 |---|---|
 | Ядро | Rust |
-| Криптография | `ed25519-dalek`, `x25519-dalek`, `chacha20poly1305`, `blake3`, `argon2`, `ml-kem`; Double Ratchet и PQXDH — собственная реализация с аудитом (`libsignal` под AGPL с MIT несовместим); MLS — `openmls` |
+| Криптография | `ed25519-dalek`, `x25519-dalek`, `chacha20poly1305`, `blake3`, `argon2`, `ml-kem`; Double Ratchet и PQXDH — `libsignal` (AGPL) или собственная реализация с аудитом; MLS — `openmls` |
 | DHT | `mainline` (поддерживает BEP44) |
 | Nostr | `nostr-sdk` |
 | MQTT | `rumqttc` (WSS) |
@@ -487,7 +487,7 @@ BeaconManifest {
 | Desktop | Tauri |
 | Смарт-контракты | Solidity (Foundry), L2 — выбрать по стоимости и числу публичных RPC |
 
-Лицензия: MIT. Зависимости — только с совместимыми лицензиями (MIT, Apache-2.0, BSD и т. п.).
+Лицензия: AGPL-3.0-or-later (совместима с libsignal). Зависимости — только с совместимыми лицензиями.
 
 ---
 
