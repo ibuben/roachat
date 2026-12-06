@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.png" alt="Roachat — tenacious like a parasite" width="100%"></p>
+
 # Roachat
 
 Мессенджер без серверов. Подробное ТЗ — в [SPEC.md](SPEC.md).
