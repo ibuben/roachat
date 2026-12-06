@@ -1,0 +1,12 @@
+# Confidential plans, never committed
+/private/
+/target
+/apps/desktop/src-tauri/target
+/apps/desktop/src-tauri/gen/schemas
+/apps/desktop/node_modules
+*.db
+*.db-wal
+*.db-shm
+
+# Kotlin compiler daemon logs
+.kotlin/

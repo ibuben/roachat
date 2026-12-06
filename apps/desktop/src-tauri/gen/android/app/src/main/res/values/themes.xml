@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.roachat_desktop" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- The app is drawn edge to edge and the WebView is padded clear of the system
+             bars: this shows behind the status and navigation bars. Same as the UI's
+             background in the light theme (style.css, variable chat-bg). -->
+        <item name="android:windowBackground">@color/window_bg</item>
+    </style>
+</resources>

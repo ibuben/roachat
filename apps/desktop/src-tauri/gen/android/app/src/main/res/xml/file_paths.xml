@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Only the copies open_file makes for other apps (cache/open/<msg_id>/<name>). -->
+  <cache-path name="open" path="open/" />
+</paths>

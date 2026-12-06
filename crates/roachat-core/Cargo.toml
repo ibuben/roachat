@@ -1,0 +1,48 @@
+[package]
+name = "roachat-core"
+description = "Roachat core: identity, encryption, dead drops and pluggable transports"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = "1"
+argon2 = "0.5"
+base64 = "0.22"
+bip39 = "2"
+bech32 = "0.11"
+chacha20poly1305 = "0.10"
+chacha20 = "0.9"
+curve25519-dalek = "4"
+ed25519-dalek = { version = "2", features = ["rand_core", "hazmat"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+hex = "0.4"
+hkdf = "0.12"
+hmac = "0.12"
+k256 = { version = "0.13", features = ["schnorr"] }
+libp2p = { version = "0.57", features = [
+    "tokio", "tcp", "quic", "dns", "noise", "yamux", "macros",
+    "kad", "identify", "ping", "request-response", "cbor",
+    "relay", "dcutr", "autonat", "mdns", "upnp",
+] }
+mainline = "8"
+# Same version libp2p-quic uses; for the obfuscating socket wrapper.
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio"] }
+rand = "0.8"
+# TLS only (rustls 0.23, our aws-lc provider): plain MQTT on 1883 is readable by any DPI.
+rumqttc = { version = "0.25", default-features = false, features = ["use-rustls-no-provider"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_bytes = "0.11"
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net"] }
+# rustls, not native-tls: no OpenSSL to cross-compile for Android.
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+webpki-roots = "1"
+
+[target.'cfg(target_os = "android")'.dependencies]
+# Same version libp2p-dns uses; only for its public resolver presets.
+hickory-resolver = { version = "0.26", default-features = false }

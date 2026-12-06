@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roachat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="me">
+        <div class="me-row">
+          <button class="pill net" id="netBtn" title="Состояние сети">
+            <span class="dot" id="netDot"></span><span id="netText">…</span>
+          </button>
+          <button class="round-btn" id="settingsBtn" title="Настройки" aria-label="Настройки">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </button>
+        </div>
+        <button class="my-id" id="myIdBtn" title="Мой ID">
+          <span class="avatar small" id="myAvatar"></span>
+          <span class="my-id-text">
+            <span class="my-name" id="myName"></span>
+            <code id="myId">…</code>
+          </span>
+          <svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="reminder hidden" id="reminder">
+          <b>Сохраните ключ восстановления.</b>
+          Без него ваш ID нельзя вернуть при переустановке или на другом устройстве.
+          <div class="reminder-actions">
+            <button class="link" id="reminderBtn">Записать 24 слова</button>
+            <button class="link muted-link" id="reminderHide" title="Напоминание можно вернуть из настроек: «Ключ восстановления»">Скрыть</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="list-head">
+        <div class="search-box hidden" id="chatSearchBox">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="chatSearch" placeholder="Поиск" aria-label="Поиск чатов" autocomplete="off" spellcheck="false" />
+        </div>
+        <button class="round-btn" id="addBtn" title="Новый контакт или группа" aria-label="Новый контакт или группа">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <ul class="contacts autoscroll" id="contacts"></ul>
+      <p class="empty-contacts hidden" id="noChatsFound">Ничего не найдено.</p>
+      <p class="empty-contacts" id="emptyContacts">
+        Пока никого нет. Отправьте свой ID собеседнику и добавьте его ID через «+».
+        Там же создаётся группа.
+      </p>
+    </aside>
+
+    <main class="chat" id="chat">
+      <div class="placeholder" id="placeholder">
+        <div>
+          <h2>Мессенджер без серверов</h2>
+          <p>Сообщения шифруются на устройстве и идут сразу через несколько независимых сетей.
+             Выберите контакт слева или добавьте новый.</p>
+        </div>
+      </div>
+
+      <header class="chat-head hidden" id="chatHead">
+        <button class="back-btn" id="backBtn" title="К контактам" aria-label="К контактам">‹</button>
+        <button class="head-avatar" id="chatAvatar" title="Профиль контакта"></button>
+        <div class="chat-title">
+          <button class="chat-name" id="chatName" title="Профиль контакта"></button>
+          <code class="chat-id hidden" id="chatId"></code>
+          <button class="chat-link" id="chatLink" title="Прямая связь (P2P) с собеседником: нужна для файлов"><span class="dot" id="chatLinkDot"></span><span id="chatLinkText"></span></button>
+        </div>
+        <button class="more-btn" id="chatMenuBtn" title="Действия" aria-label="Действия">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" class="fill"/><circle cx="12" cy="12" r="1.6" class="fill"/><circle cx="12" cy="19" r="1.6" class="fill"/></svg>
+        </button>
+      </header>
+      <div class="messages-wrap hidden" id="messagesWrap">
+        <div class="messages autoscroll" id="messages"></div>
+        <button type="button" class="to-bottom" id="toBottom" title="К последним сообщениям" aria-label="К последним сообщениям" tabindex="-1">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <form class="composer hidden" id="composer">
+        <div class="reply-bar hidden" id="replyBar">
+          <svg class="ico reply-ico" viewBox="0 0 24 24"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></svg>
+          <div class="quote" id="replyQuote" title="Показать сообщение">
+            <div class="q-name" id="replyName"></div>
+            <div class="q-text" id="replyText"></div>
+          </div>
+          <button type="button" class="reply-close" id="replyClose" title="Не отвечать" aria-label="Отменить ответ">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="composer-box">
+          <button type="button" class="attach" id="attachBtn" title="Отправить файл или картинку (только напрямую, P2P)" aria-label="Прикрепить файл">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+          </button>
+          <span class="composer-sep"></span>
+          <input type="file" id="fileInput" multiple hidden />
+          <textarea id="input" rows="1" placeholder="Сообщение…  (Enter — отправить, Shift+Enter — новая строка)"></textarea>
+          <span class="counter" id="counter"></span>
+          <button type="submit" class="send" id="sendBtn" title="Отправить" aria-label="Отправить">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z" class="fill"/></svg>
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <dialog id="viewer" class="viewer">
+    <img id="viewerImg" alt="" />
+    <div class="viewer-bar">
+      <span class="viewer-name" id="viewerName"></span>
+      <button type="button" id="viewerOpen">Открыть</button>
+      <button type="button" id="viewerSave">Сохранить…</button>
+      <button type="button" id="viewerClose" aria-label="Закрыть">✕</button>
+    </div>
+  </dialog>
+
+  <dialog id="addDialog">
+    <form method="dialog" id="addForm">
+      <h3 id="addTitle">Новый контакт</h3>
+      <label>ID собеседника
+        <textarea id="addId" rows="2" placeholder="roa1…" required></textarea>
+      </label>
+      <label>Имя (видно только вам)
+        <input id="addName" placeholder="Например, Алексей" required />
+      </label>
+      <p class="muted small hidden" id="addNameHint">Оставьте поле пустым, чтобы имя бралось из профиля контакта и обновлялось само.</p>
+      <p class="error" id="addError"></p>
+      <div class="actions">
+        <button type="button" class="ghost" id="addCancel">Отмена</button>
+        <button type="submit" class="primary" id="addSubmit">Добавить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="ctx-menu hidden" id="ctxMenu" role="menu"></div>
+  <div class="drop-hint hidden" id="dropHint">Отпустите, чтобы отправить файл</div>
+
+  <dialog id="confirmDialog">
+    <h3 id="confirmTitle"></h3>
+    <p id="confirmText"></p>
+    <div class="actions">
+      <button class="ghost" id="confirmCancel">Отмена</button>
+      <button class="primary" id="confirmOk"></button>
+    </div>
+  </dialog>
+
+  <dialog id="profileDialog">
+    <form id="profileForm">
+      <h3>Мой профиль</h3>
+      <p class="muted">Видят только ваши контакты: профиль передаётся напрямую (P2P), когда контакт его запросит.</p>
+      <div class="profile-avatar-row">
+        <div class="avatar big" id="profAvatar"></div>
+        <div class="profile-avatar-btns">
+          <button type="button" class="ghost" id="profAvatarPick">Выбрать фото…</button>
+          <button type="button" class="ghost" id="profAvatarDel">Убрать</button>
+          <input type="file" id="avatarInput" accept="image/*" hidden />
+        </div>
+      </div>
+      <label>Имя <span class="count" id="profNameCount"></span>
+        <input id="profName" maxlength="32" placeholder="Как вас называть" />
+      </label>
+      <label>О себе <span class="count" id="profInfoCount"></span>
+        <textarea id="profInfo" rows="3" maxlength="160" class="plain" placeholder="Пара слов о себе"></textarea>
+      </label>
+      <p class="error" id="profError"></p>
+      <div class="actions">
+        <button type="button" class="ghost" data-close>Отмена</button>
+        <button type="submit" class="primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="contactDialog">
+    <div class="contact-card">
+      <div class="avatar big" id="ccAvatar"></div>
+      <div class="cc-main">
+        <h3 id="ccName"></h3>
+        <div class="muted" id="ccProfileName"></div>
+      </div>
+    </div>
+    <p class="cc-info" id="ccInfo"></p>
+    <code class="cc-id" id="ccId"></code>
+    <p class="muted small" id="ccUpdated"></p>
+    <p class="error" id="ccError"></p>
+    <div class="actions">
+      <button class="ghost" id="ccRename">Переименовать</button>
+      <button class="ghost" id="ccRefresh">Обновить профиль</button>
+      <button class="primary" data-close>Закрыть</button>
+    </div>
+  </dialog>
+
+  <dialog id="groupDialog">
+    <div class="contact-card">
+      <div class="avatar big group" id="gdAvatar"></div>
+      <div class="cc-main">
+        <h3 id="gdName"></h3>
+        <div class="muted" id="gdCount"></div>
+        <div class="profile-avatar-btns gd-avatar-btns" id="gdAvatarBtns">
+          <button type="button" class="ghost" id="gdAvatarPick">Выбрать фото…</button>
+          <button type="button" class="ghost" id="gdAvatarDel">Убрать</button>
+          <input type="file" id="gdAvatarInput" accept="image/*" hidden />
+        </div>
+      </div>
+    </div>
+    <p class="muted small" id="gdNote"></p>
+    <ul class="member-list" id="gdMembers"></ul>
+    <p class="error" id="gdError"></p>
+    <div class="actions">
+      <button class="ghost" id="gdRename">Переименовать</button>
+      <button class="ghost" id="gdAdd">Добавить участников</button>
+      <button class="primary" data-close>Закрыть</button>
+    </div>
+  </dialog>
+
+  <dialog id="pickDialog">
+    <form id="pickForm">
+      <h3 id="pickTitle">Новая группа</h3>
+      <label id="pickNameRow">Название группы
+        <input id="pickName" maxlength="64" placeholder="Например, Семья" />
+      </label>
+      <div class="muted small" id="pickHint"></div>
+      <input type="search" class="dlg-search" id="pickSearch" placeholder="Поиск" aria-label="Поиск контактов" autocomplete="off" spellcheck="false" />
+      <ul class="pick-list" id="pickList"></ul>
+      <p class="muted hidden" id="pickNone">Ничего не найдено.</p>
+      <p class="muted" id="pickEmpty">Сначала добавьте контакты: в группу можно позвать только их.</p>
+      <p class="error" id="pickError"></p>
+      <div class="actions">
+        <button type="button" class="ghost" data-close>Отмена</button>
+        <button type="submit" class="primary" id="pickSubmit">Создать</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="forwardDialog">
+    <form id="forwardForm">
+      <h3>Переслать</h3>
+      <p class="muted small forward-what" id="forwardWhat"></p>
+      <input type="search" class="dlg-search" id="forwardSearch" placeholder="Поиск" aria-label="Поиск чатов" autocomplete="off" spellcheck="false" />
+      <ul class="pick-list" id="forwardList"></ul>
+      <p class="muted hidden" id="forwardNone">Ничего не найдено.</p>
+      <p class="muted" id="forwardEmpty">Пересылать некуда: нет ни контактов, ни групп.</p>
+      <p class="error multiline" id="forwardError"></p>
+      <div class="actions">
+        <button type="button" class="ghost" data-close>Отмена</button>
+        <button type="submit" class="primary" id="forwardSubmit">Переслать</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="blockedDialog">
+    <h3>Заблокированные</h3>
+    <p class="muted">Их сообщения, файлы и запросы профиля игнорируются.</p>
+    <ul class="blocked-list" id="blockedList"></ul>
+    <p class="muted" id="blockedEmpty">Список пуст.</p>
+    <div class="actions"><button class="primary" data-close>Закрыть</button></div>
+  </dialog>
+
+  <dialog id="anchorsDialog">
+    <h3>Опорные серверы</h3>
+    <p class="muted small">Используются вместе с общедоступными. Узел Roachat (p2p) соединяет, пересылает и хранит сообщения для тех, кто не в сети; Nostr-relay и MQTT-брокер — только по TLS. Серверы не могут прочитать переписку, но видят ваш IP-адрес.</p>
+    <ul class="blocked-list" id="anchorsList"></ul>
+    <p class="muted" id="anchorsEmpty">Серверов нет.</p>
+    <label>Добавить: адрес или ссылка roachat://
+      <textarea id="anchorsInput" rows="2" placeholder="p2p:roa1…@10.0.0.5:4001&#10;nostr:wss://relay.example.uz&#10;mqtt:mq.example.uz:8883"></textarea>
+    </label>
+    <p class="error" id="anchorsError"></p>
+    <label class="check"><input type="checkbox" id="anchorsShare" /> Сообщать мои серверы контактам</label>
+    <label class="check"><input type="checkbox" id="anchorsAccept" /> Использовать серверы, о которых сообщают контакты</label>
+    <div class="actions">
+      <button class="ghost" id="anchorsCopyAll">Ссылка на мои серверы</button>
+      <button class="ghost" data-close>Закрыть</button>
+      <button class="primary" id="anchorsAdd">Добавить</button>
+    </div>
+  </dialog>
+
+  <dialog id="anchorConfirmDialog">
+    <h3 id="anchorConfirmTitle">Добавить серверы?</h3>
+    <p class="muted small" id="anchorConfirmLabel"></p>
+    <ul class="blocked-list" id="anchorConfirmList"></ul>
+    <p class="warn">Добавляйте серверы только из источников, которым доверяете. Владелец сервера не прочитает переписку, но увидит ваш IP-адрес и то, что вы пользуетесь Roachat. Общедоступные серверы останутся включены.</p>
+    <p class="error" id="anchorConfirmError"></p>
+    <div class="actions">
+      <button class="ghost" id="anchorConfirmCancel">Отмена</button>
+      <button class="primary" id="anchorConfirmOk">Добавить</button>
+    </div>
+  </dialog>
+
+  <dialog id="changeIdDialog">
+    <h3>Сменить ID</h3>
+    <p class="warn">Будет создан новый ID. Старый перестанет работать на этом устройстве, и вернуть его можно только по его 24 словам или резервной копии.</p>
+    <ul class="plain-list">
+      <li>Контакты и переписка останутся.</li>
+      <li>Собеседники увидят ваши сообщения как от нового человека: им нужно будет добавить новый ID (или он появится у них сам, когда вы напишете).</li>
+      <li>Для нового ID нужно заново записать 24 слова.</li>
+      <li>Приложение перезапустится (на телефоне — закроется, откройте его снова).</li>
+    </ul>
+    <p class="error" id="changeIdError"></p>
+    <div class="actions">
+      <button class="ghost" data-close>Отмена</button>
+      <button class="primary danger-btn" id="changeIdSubmit">Сменить ID</button>
+    </div>
+  </dialog>
+
+  <dialog id="netDialog">
+    <h3>Каналы доставки</h3>
+    <p class="muted">Сообщение уходит одновременно во все доступные каналы. Достаточно, чтобы работал хотя бы один.</p>
+    <table class="net-table"><tbody id="netTable"></tbody></table>
+    <div class="actions"><button class="primary" id="netClose">Закрыть</button></div>
+  </dialog>
+
+  <dialog id="backupDialog">
+    <h3>Настройки</h3>
+    <div class="menu">
+      <button class="menu-item" id="profileBtn">
+        <b>Мой профиль…</b>
+        <span>Имя, пара слов о себе и фото. Видят только ваши контакты.</span>
+      </button>
+      <button class="menu-item" id="showWordsBtn">
+        <b>Ключ восстановления — 24 слова</b>
+        <span>Возвращает ваш ID на любом устройстве. Контакты и переписку не содержит.</span>
+      </button>
+      <button class="menu-item" id="exportBtn">
+        <b>Сохранить файл резервной копии…</b>
+        <span>ID, контакты и, по желанию, переписка — в файле, зашифрованном паролем.</span>
+      </button>
+      <button class="menu-item danger" id="restoreBtn">
+        <b>Восстановить профиль…</b>
+        <span>По 24 словам или из файла. Текущий профиль на этом устройстве будет заменён.</span>
+      </button>
+      <button class="menu-item" id="anchorsBtn">
+        <b>Опорные серверы <span class="count" id="anchorsCount"></span></b>
+        <span>Свои узлы и серверы — для локальной сети или национального сегмента, когда общедоступные недоступны.</span>
+      </button>
+      <button class="menu-item" id="blockedBtn">
+        <b>Заблокированные <span class="count" id="blockedCount"></span></b>
+        <span>Кого вы заблокировали; здесь же можно разблокировать.</span>
+      </button>
+      <button class="menu-item danger" id="changeIdBtn">
+        <b>Сменить ID…</b>
+        <span>Новый ID вместо текущего. Контакты и переписка останутся.</span>
+      </button>
+    </div>
+    <label class="lang-row"><span>Язык</span>
+      <select id="langSelect">
+        <option value="auto">Как в системе</option>
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+    <div class="actions"><button class="ghost" data-close>Закрыть</button></div>
+  </dialog>
+
+  <dialog id="wordsDialog">
+    <h3>Ключ восстановления</h3>
+    <p class="warn">Запишите слова на бумаге и храните в надёжном месте. Кто знает эти слова, может писать от вашего имени. Не фотографируйте и не отправляйте их в мессенджерах.</p>
+    <button class="primary" id="revealBtn">Показать слова</button>
+    <ol class="words hidden" id="wordsList"></ol>
+    <div class="verify hidden" id="verifyBox">
+      <p class="muted">Проверьте, что всё записано: введите слова с указанными номерами.</p>
+      <div class="verify-row">
+        <label><span id="v1Label"></span><input id="v1" autocomplete="off" /></label>
+        <label><span id="v2Label"></span><input id="v2" autocomplete="off" /></label>
+      </div>
+      <p class="error" id="verifyError"></p>
+    </div>
+    <div class="actions">
+      <button class="ghost" data-close>Закрыть</button>
+      <button class="primary hidden" id="verifyBtn">Проверить</button>
+    </div>
+  </dialog>
+
+  <dialog id="exportDialog">
+    <form id="exportForm">
+      <h3>Файл резервной копии</h3>
+      <label>Пароль (не меньше 8 символов)
+        <input type="password" id="expPass" autocomplete="new-password" required />
+      </label>
+      <label>Пароль ещё раз
+        <input type="password" id="expPass2" autocomplete="new-password" required />
+      </label>
+      <label class="check"><input type="checkbox" id="expHistory" checked /> Включить переписку</label>
+      <p class="muted">Пароль восстановить нельзя. Без него файл бесполезен.</p>
+      <p class="error" id="expError"></p>
+      <div class="actions">
+        <button type="button" class="ghost" data-close>Отмена</button>
+        <button type="submit" class="primary" id="expSubmit">Сохранить…</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="restoreDialog">
+    <h3>Восстановить профиль</h3>
+    <p class="warn">Текущий профиль на этом устройстве (<code id="curId"></code>) будет заменён. Если у него нет резервной копии, он будет потерян. После восстановления приложение перезапустится (на телефоне — закроется, откройте его снова).</p>
+    <p class="muted">Не запускайте один и тот же ID на двух устройствах одновременно — сообщения разойдутся между ними.</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="words">По 24 словам</button>
+      <button class="tab" data-tab="file">Из файла</button>
+    </div>
+    <div class="tab-body" id="tabWords">
+      <textarea id="restoreWords" rows="4" placeholder="слово1 слово2 … слово24"></textarea>
+    </div>
+    <div class="tab-body hidden" id="tabFile">
+      <div class="file-row">
+        <button class="ghost" id="pickFileBtn">Выбрать файл…</button>
+        <code id="pickedFile">файл не выбран</code>
+      </div>
+      <label>Пароль от резервной копии
+        <input type="password" id="restorePass" autocomplete="off" />
+      </label>
+    </div>
+    <p class="error" id="restoreError"></p>
+    <div class="actions">
+      <button class="ghost" data-close>Отмена</button>
+      <button class="primary danger-btn" id="restoreSubmit">Восстановить</button>
+    </div>
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

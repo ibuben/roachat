@@ -1,0 +1,8 @@
+<resources>
+    <string name="channel_messages">Сообщения</string>
+    <string name="channel_messages_desc">Новые сообщения и файлы</string>
+    <string name="channel_background">Работа в фоне</string>
+    <string name="channel_background_desc">Roachat остаётся на связи, чтобы получать сообщения</string>
+    <string name="background_title">Roachat на связи</string>
+    <string name="background_text">Получает сообщения в фоне</string>
+</resources>

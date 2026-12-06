@@ -1,0 +1,4 @@
+- Запускайте тесты ядра командой `cargo test -p roachat-core`.
+- Для сборки Android сначала выполните `. .\scripts\android-env.ps1` в `apps\desktop`.
+- Для TLS используйте rustls, а не native-tls: native-tls требует OpenSSL, которого нет для Android.
+- MQTT только через TLS: обычный MQTT на порту 1883 читается любым DPI.

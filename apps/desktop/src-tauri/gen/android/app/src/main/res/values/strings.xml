@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">"Roachat"</string>
+    <string name="main_activity_title">"Roachat"</string>
+    <string name="channel_messages">Messages</string>
+    <string name="channel_messages_desc">New messages and files</string>
+    <string name="channel_background">Running in the background</string>
+    <string name="channel_background_desc">Roachat stays connected to receive messages</string>
+    <string name="background_title">Roachat is connected</string>
+    <string name="background_text">Receiving messages in the background</string>
+</resources>
