@@ -5,7 +5,7 @@ members = ["crates/roachat-core", "crates/roachat-cli", "apps/desktop/src-tauri"
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-license = "AGPL-3.0-or-later"
+license = "MIT"
 
 # libp2p-quic with a socket hook (packet obfuscation, see
 # crates/roachat-core/src/transport/obfs.rs). Keep the version in step with libp2p.
